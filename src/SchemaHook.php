@@ -57,7 +57,7 @@ class SchemaHook implements HookInterface {
       if (!$table->hasColumn($base."_id")) {
         $schema->addColumn(
           $table->getName(),
-          [$base."_id", "type" => "int", "references" => $base." id"]
+          [$base."_id", "type" => "int", "references" => $base." id", "delete" => "cascade"]
         );
       }
     } else {
